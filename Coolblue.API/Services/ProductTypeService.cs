@@ -1,6 +1,5 @@
-﻿using Coolblue.API.Models;
+using Coolblue.API.Models;
 using Coolblue.API.Repository;
-using System.Collections.Generic;
 using System.Linq;
 
 namespace Coolblue.API.Services
@@ -13,15 +12,10 @@ namespace Coolblue.API.Services
         {
             _productRespository = productRespository;
         }
+
         public ProductType GetProductTypeById(int id)
         {
-            var productTypes = _productRespository.GetProductTypes();
-            if (productTypes != null)
-            {
-                var productType = productTypes.FirstOrDefault(x => x.Id == id); //filter the list to match with productTypeId 
-                return productType;
-            }
-            return null;
+            return _productRespository.GetProductTypes().FirstOrDefault(x => x.Id == id);
         }
     }
 }

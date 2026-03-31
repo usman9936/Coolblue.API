@@ -28,6 +28,7 @@ namespace Coolblue.API
         {
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IProductTypeService, ProductTypeService>();
+            services.AddScoped<IInsuranceCostCalculator, InsuranceCostCalculator>();
             services.AddScoped<IProductRespository, ProductRepository>();
 
             services.AddControllers().ConfigureApiBehaviorOptions(x => { x.SuppressMapClientErrors = true; });//cofigured to hide ProblemDetail schema in swagger UI
@@ -52,7 +53,7 @@ namespace Coolblue.API
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {
-                c.SwaggerEndpoint(url: "/swagger/v1/swagger.Json", name: "Coolblue API V1");
+                c.SwaggerEndpoint(url: "/swagger/v1/swagger.json", name: "Coolblue API V1");
             });
 
             //Registering Middleware to handle exceptions in code

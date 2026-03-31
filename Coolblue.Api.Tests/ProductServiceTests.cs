@@ -15,7 +15,7 @@ namespace Coolblue.Api.Tests
         private readonly IProductService _productService;
         public ProductServiceTests()
         {
-            _productService = new ProductService(_productRespositoryMock.Object);
+            _productService = new ProductService(_productRespositoryMock.Object, new InsuranceCostCalculator());
         }
 
         [Theory]

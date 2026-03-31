@@ -1,6 +1,6 @@
-﻿
 using Coolblue.API.Models;
 using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.IO;
 
@@ -10,44 +10,31 @@ namespace Coolblue.API.Repository
     {
         public List<Product> GetProducts()
         {
-            string filePath = "Resources\\Products.json";
-            var jsonData = ReadJsonFile(filePath);
-            if (jsonData != null)
-            {
-                var products = JsonConvert.DeserializeObject<List<Product>>(jsonData); //deserialize object as a list of Products in accordance with Products.json file
-                if (products == null || products.Count == 0) //if there's no data inside our list then return null
-                {
-                    return null;
-                }
-                return products;
-            }
-            return null;
+            var jsonData = ReadJsonFile("Resources\\Products.json");
+            return string.IsNullOrWhiteSpace(jsonData)
+                ? new List<Product>()
+                : JsonConvert.DeserializeObject<List<Product>>(jsonData) ?? new List<Product>();
         }
+
         public List<ProductType> GetProductTypes()
         {
-            string filePath = "Resources\\ProductTypes.json";
-            var jsonData = ReadJsonFile(filePath);
-            if (jsonData != null)
-            {
-                var productTypes = JsonConvert.DeserializeObject<List<ProductType>>(jsonData); //deserialize object as a ProductTypes of users in accordance with ProductTypes.json file
-                if (productTypes == null || productTypes.Count == 0) //if there's no data inside our list then return null
-                {
-                    return null;
-                }
-                return productTypes;
-            }
-            return null;
+            var jsonData = ReadJsonFile("Resources\\ProductTypes.json");
+            return string.IsNullOrWhiteSpace(jsonData)
+                ? new List<ProductType>()
+                : JsonConvert.DeserializeObject<List<ProductType>>(jsonData) ?? new List<ProductType>();
         }
-        private string ReadJsonFile(string filePath)
+
+        private static string ReadJsonFile(string filePath)
         {
-            var rootPath = System.AppDomain.CurrentDomain.BaseDirectory; //get the root path
-            var fullPath = Path.Combine(rootPath, filePath); //combine the root path with that of our json file inside Resources directory
-            var fileContent = System.IO.File.ReadAllText(fullPath); //read all the content inside the file
-            if (string.IsNullOrWhiteSpace(fileContent))//if no data is present then return null
+            var rootPath = AppDomain.CurrentDomain.BaseDirectory;
+            var fullPath = Path.Combine(rootPath, filePath);
+
+            if (!File.Exists(fullPath))
             {
-                return null;
+                return string.Empty;
             }
-            return fileContent;
+
+            return File.ReadAllText(fullPath);
         }
     }
 }
